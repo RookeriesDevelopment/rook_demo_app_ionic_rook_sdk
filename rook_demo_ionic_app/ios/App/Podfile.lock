@@ -1,21 +1,21 @@
 PODS:
-  - Capacitor (7.2.0):
+  - Capacitor (7.4.4):
     - CapacitorCordova
-  - CapacitorApp (7.0.1):
+  - CapacitorApp (7.1.0):
     - Capacitor
-  - CapacitorBrowser (7.0.1):
+  - CapacitorBrowser (7.0.2):
     - Capacitor
-  - CapacitorCordova (7.2.0)
-  - CapacitorHaptics (7.0.1):
+  - CapacitorCordova (7.4.4)
+  - CapacitorHaptics (7.0.2):
     - Capacitor
-  - CapacitorKeyboard (7.0.1):
+  - CapacitorKeyboard (7.0.3):
     - Capacitor
-  - CapacitorRookSdk (0.4.9):
+  - CapacitorRookSdk (0.5.1):
     - Capacitor
-    - RookSDK (= 1.7.5-rc.5)
-  - CapacitorStatusBar (7.0.1):
+    - RookSDK (= 1.7.8)
+  - CapacitorStatusBar (7.0.3):
     - Capacitor
-  - RookSDK (1.7.5-rc.5)
+  - RookSDK (1.7.8)
 
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
@@ -50,15 +50,15 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/status-bar"
 
 SPEC CHECKSUMS:
-  Capacitor: 106e7a4205f4618d582b886a975657c61179138d
-  CapacitorApp: d63334c052278caf5d81585d80b21905c6f93f39
-  CapacitorBrowser: 081852cf532acf77b9d2953f3a88fe5b9711fb06
-  CapacitorCordova: 5967b9ba03915ef1d585469d6e31f31dc49be96f
-  CapacitorHaptics: 70e47470fa1a6bd6338cd102552e3846b7f9a1b3
-  CapacitorKeyboard: 969647d0ca2e5c737d7300088e2517aa832434e2
-  CapacitorRookSdk: a5f44408964ead6f8ec83e9b186c99b4b26c5e53
-  CapacitorStatusBar: 275cbf2f4dfc00388f519ef80c7ec22edda342c9
-  RookSDK: 90c90125db03f9080c0c3a04240099c2db792dbe
+  Capacitor: 09d9ff8e9618e8c4b3cab2bbee34a17215dd2fef
+  CapacitorApp: 846d4b4a1dbb19dd1e9029c08ba6f028aa7be862
+  CapacitorBrowser: 45c681e7abc3b4384e54eb52bafeef1347d98fa8
+  CapacitorCordova: bf648a636f3c153f652d312ae145fb508b6ffced
+  CapacitorHaptics: 09d96bcb5a2b74ede8fd039b4cdf58fc43dcacf1
+  CapacitorKeyboard: 3822c3a0c6b58168f96ca562f9534ed095d40860
+  CapacitorRookSdk: fafa546a9f15026ff0871f19c62de3df39c2e6f1
+  CapacitorStatusBar: 7d8fcbd6768db014bd721d75e246590b014928e8
+  RookSDK: 880f9471caa7d4c435d62c3ece2107bd5383b737
 
 PODFILE CHECKSUM: 2130852bc6634bc62b8007e0e880a33a25cd28dd
 

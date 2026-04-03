@@ -1,0 +1,14 @@
+/* src/pages/SettingsPage.css */
+.settings-list {
+  margin-top: 8px;           /* breathes under the status bar */
+}
+
+/* Bolder, red logout row like your screenshot */
+.logout-row ion-label {
+  font-weight: 600;
+}
+
+/* optional: slightly larger trailing icons */
+.settings-list ion-icon[slot="end"] {
+  font-size: 20px;
+}

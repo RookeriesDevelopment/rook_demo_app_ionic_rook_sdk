@@ -92,7 +92,7 @@ const DataSourcesPage: React.FC = () => {
           <IonButtons slot="start">
             <IonBackButton defaultHref="/" />
           </IonButtons>
-          <IonTitle>Summaries</IonTitle>
+          <IonTitle>Get the value of your data</IonTitle>
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
