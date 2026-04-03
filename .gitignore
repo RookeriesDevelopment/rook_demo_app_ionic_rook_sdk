@@ -19,7 +19,7 @@
 .env.production.local
 /.vscode/*
 !/.vscode/extensions.json
-/Config/credentials.ts
+src/Config/credentials.ts
 .idea
 
 npm-debug.log*
