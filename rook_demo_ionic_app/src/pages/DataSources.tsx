@@ -14,10 +14,12 @@ import {
   IonLabel,
 } from '@ionic/react';
 import './Home.css';
-import { DataSourceRevoke, DataSourceStatus, RookConfig, RookDataSource } from 'capacitor-rook-sdk';
+import { DataSourceRevoke, DataSourceStatus, RookDataSource, RookPermissions } from 'capacitor-rook-sdk';
 import { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import { Browser } from '@capacitor/browser';
+import { getPlatformId } from '@capacitor/core/types/util';
+import { Capacitor } from '@capacitor/core';
 
 
 const DataSourcesPage: React.FC = () => {
@@ -35,7 +37,7 @@ const DataSourcesPage: React.FC = () => {
 
   useEffect(() => {
     setLoading(true);
-    RookDataSource.getAuthorizedDataSources()
+    RookDataSource.getDataSourcesAuthorized({})
     .then( (result) => {
       setDataSources(result.result);
       setLoading(false);
@@ -49,8 +51,8 @@ const DataSourcesPage: React.FC = () => {
   const handleSourceSelected = (source: DataSourceStatus) => {
     RookDataSource.getDataSourceAuthorizer({source: source.source})
     .then( (result) => {
-      if (result.authorizationURL != null) {
-        Browser.open({ url: result.authorizationURL });
+      if (result.authorizationUrl != null) {
+        Browser.open({ url: result.authorizationUrl });
       }
       setLoading(false);
     })
@@ -61,7 +63,17 @@ const DataSourcesPage: React.FC = () => {
   };
 
   const handleDisconnect = (source: DataSourceStatus) => {
-    RookConfig.revokeDataSource({dataSource: getDataSourceToDiscconnect(source.source)})
+    RookDataSource.revokeDataSource({dataSource: getDataSourceToDiscconnect(source.source)})
+  };
+
+  const handlePermissions = () => {
+    const platform = Capacitor.getPlatform();
+    if (platform === 'ios') {
+      RookPermissions.requestAppleHealthPermissions({});
+    }
+    if (platform === 'android') {
+      RookPermissions.requestHealthConnectPermissions();
+    }
   };
 
   const getDataSourceToDiscconnect = (sourceName: string): DataSourceRevoke => {
@@ -92,7 +104,7 @@ const DataSourcesPage: React.FC = () => {
           <IonButtons slot="start">
             <IonBackButton defaultHref="/" />
           </IonButtons>
-          <IonTitle>Summaries</IonTitle>
+          <IonTitle>Get the value of your data</IonTitle>
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
@@ -100,7 +112,7 @@ const DataSourcesPage: React.FC = () => {
           <IonSpinner name="crescent" />
         ) : (
           <IonList>
-            {dataSources.map(item => (
+            { dataSources.map(item => (
                <IonItem key={item.source} button detail>
                 <IonLabel>
                   <h2>{item.source}</h2>
@@ -118,9 +130,15 @@ const DataSourcesPage: React.FC = () => {
                    }
                 </IonLabel>
               </IonItem>
-            ))}
+              ))
+            }
           </IonList>
           )}
+          <IonItem>
+              <IonButton onClick={handlePermissions} expand="block" className="permissions-button">
+          Request permissions
+        </IonButton>
+            </IonItem>
         <IonAlert
           isOpen={isOpen}
           header={title}

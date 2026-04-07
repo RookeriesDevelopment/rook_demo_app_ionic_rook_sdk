@@ -11,11 +11,14 @@ import {
   IonInput,
   IonButtons,
   IonBackButton,
+  IonIcon,
 } from '@ionic/react';
 import './Home.css';
 import { RookConfig } from 'capacitor-rook-sdk';
 import { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import { footstepsOutline, flameOutline, moonOutline } from 'ionicons/icons';
+import './Home.css';
 
 const Home: React.FC = () => {
 
@@ -108,74 +111,48 @@ const Home: React.FC = () => {
     setIsOpen(true);
   };
 
-  const handleClearUserId = async (): Promise<void> => {
-    try {
-      const result = await RookConfig.clearUserId();
-      setMessage('user id deleted');
-      history.goBack();
-    } catch (error) {
-      setMessage('error');
-      console.log('error', error);
-    }
-    setTitle('User Id clear');
-    setIsOpen(true);
-  };
-
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar>
-        <IonButtons slot="start">
-            <IonBackButton defaultHref="/" />
-          </IonButtons>
-          <IonTitle>Home user:{userId}</IonTitle>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent fullscreen>
-        <IonList>
+       <IonToolbar>
+       </IonToolbar>
+     </IonHeader>
+      <IonContent fullscreen className="home">
+        <div className="container">
+        <h1 className="title">How your journey goes…</h1>
+          <p className="subtitle">Move, rest, recharge and Repeat every day.</p>
 
-          <IonItem>
-            <IonButton onClick={handleGetUserId}>Get user id</IonButton>
-          </IonItem>
-          <IonItem>
-            <IonButton onClick={handleClearUserId}>Clear user id</IonButton>
-          </IonItem>
-
-          <IonItem>
-            <IonButton onClick={goToPremissionsView}>
-              Go To Permissions
-            </IonButton>
-          </IonItem>
-
-          <IonItem>
-            <IonButton onClick={goToSummariesView}>Go To Summaries</IonButton>
-          </IonItem>
-
-          <IonItem>
-            <IonButton onClick={goToEventsView}>Go To Events</IonButton>
-          </IonItem>
-
-          <IonItem>
-            <IonButton onClick={goToDataSourcesView}>Go To Data Sources</IonButton>
-          </IonItem>
-
-          <IonItem>
-            <IonButton onClick={goToBackgroundsView}>
-              Go To Background
-            </IonButton>
-          </IonItem>
-        </IonList>
-
-        <IonAlert
-          isOpen={isOpen}
-          header={title}
-          message={message}
-          buttons={['Action']}
-          onDidDismiss={() => setIsOpen(false)}
-        ></IonAlert>
+          <div className="cards">
+            <div className="row">
+              <MetricCard icon={footstepsOutline} value="-" />
+              <MetricCard icon={flameOutline} value="-" />
+            </div>
+            <div className="row center">
+              <MetricCard icon={moonOutline} value="- hrs" moon />
+            </div>
+          </div>
+          </div>
       </IonContent>
     </IonPage>
   );
 };
+
+type MetricCardProps = {
+  icon: string;
+  value: string;
+  moon?: boolean;
+};
+
+function MetricCard({ icon, value, moon }: MetricCardProps) {
+  return (
+    <div className="metric-card">
+      <div className="icon-wrap">
+        <IonIcon icon={icon} className="icon" />
+        {moon && <span className="zzz">z</span>}
+      </div>
+      <div className="value">{value}</div>
+    </div>
+  );
+}
 
 export default Home;

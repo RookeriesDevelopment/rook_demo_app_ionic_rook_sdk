@@ -39,7 +39,10 @@ const Events: React.FC = () => {
     if (dateSelected.length === 0) {
       setDate(`${year}-${month}-${day}`);
     }
-     const result = await RookEvents.syncPhysicalHeartRateEvents({date: dateSelected});
+     const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'heart_rate'
+    });
      setTitle('Heart Rate Physical');
      setMessage(`Heart Rate Physical events from date ${dateSelected} uploaded`);
      setIsOpen(true);
@@ -59,7 +62,10 @@ const Events: React.FC = () => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncBodyHeartRateEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'heart_rate'
+    });
     setTitle('Heart Rate Body');
     setMessage(`Heart Rate body events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -79,7 +85,10 @@ const handleSyncBodyOxygenationEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncBodyOxygenationEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'oxygenation'
+    });
     setTitle('Body Oxygenation events');
     setMessage(`Body Oxygenation events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -99,7 +108,10 @@ const handleSyncPhysicalOxygenationEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncPhysicalOxygenationEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'oxygenation'
+    });
     setTitle('physical Oxygenation events');
     setMessage(`physical Oxygenation events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -119,7 +131,10 @@ const handleSyncActivityEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncPhysicalEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'activity'
+    });
     setTitle('Physical events');
     setMessage(`Physical events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -139,7 +154,10 @@ const handleSyncBodyMetricsEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncBodyMetricsEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'body_metrics'
+    });
     setTitle('Body metrics events');
     setMessage(`Body metrics events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -159,7 +177,10 @@ const handleSyncBloodGlucoseEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncBloodGlucoseEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'blood_glucose'
+    });
     setTitle('Blood glucose events');
     setMessage(`Blood glucose events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -179,7 +200,10 @@ const handleSyncBloodPressureEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncBloodPressureEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'blood_pressure'
+    });
     setTitle('Blood pressure events');
     setMessage(`Blood pressure events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -199,7 +223,10 @@ const handleSyncNutritionEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncNutritionEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'nutrition'
+    });
     setTitle('Nutrition');
     setMessage(`Nutrition events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -219,7 +246,10 @@ const handleSyncTemperatureEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncTemperatureEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'temperature'
+    });
     setTitle('Temperature events');
     setMessage(`Temperature events from date ${dateSelected} uploaded`);
     setIsOpen(true);
@@ -239,7 +269,10 @@ const handleSyncHydrationEvents = async (): Promise<void> => {
    if (dateSelected.length === 0) {
      setDate(`${year}-${month}-${day}`);
    }
-    const result = await RookEvents.syncHydrationEvents({date: dateSelected});
+    const result = await RookEvents.syncEvents({
+      date: dateSelected,
+      type: 'hydration'
+    });
     setTitle('Hydration events');
     setMessage(`Hydration events from date ${dateSelected} uploaded`);
     setIsOpen(true);

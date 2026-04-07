@@ -38,6 +38,7 @@ import BackGround from './pages/BackGround';
 import Events from './pages/Events';
 import User from './pages/User';
 import DataSourcesPage from './pages/DataSources';
+import Tabs from './components/Tabs';
 
 setupIonicReact();
 
@@ -51,7 +52,7 @@ const App: React.FC = () => (
         <Route exact path="/">
           <Redirect to="/user" />
         </Route>
-        <Route exact path="/home" component={Home} />
+        <Route exact path="/home" component={Tabs} />
         <Route exact path="/permissions" component={Permissions} />
         <Route exact path="/summary" component={Summaries} />
         <Route exact path="/events" component={Events} />

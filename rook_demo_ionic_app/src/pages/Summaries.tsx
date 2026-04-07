@@ -39,8 +39,9 @@ const Summaries: React.FC = () => {
       if (dateSelected.length === 0) {
         setDate(`${year}-${month}-${day}`);
       }
-      const { result } = await RookSummaries.syncSleepSummary({
+      const { result } = await RookSummaries.sync({
         date: dateSelected,
+        types: ['sleep']
       });
       setTitle('Sleep');
       setMessage(`Sleep from date ${dateSelected} uploaded: ${result}`);
@@ -63,8 +64,9 @@ const Summaries: React.FC = () => {
       if (dateSelected.length === 0) {
         setDate(`${year}-${month}-${day}`);
       }
-      const result = await RookSummaries.syncPhysicalSummary({
+      const result = await RookSummaries.sync({
         date: dateSelected,
+        types: ['physical']
       });
       setTitle('Physical');
       setMessage(`Physical from date ${dateSelected} uploaded`);
@@ -87,8 +89,9 @@ const Summaries: React.FC = () => {
       if (dateSelected.length === 0) {
         setDate(`${year}-${month}-${day}`);
       }
-      const result = await RookSummaries.syncBodySummary({
+      const result = await RookSummaries.sync({
         date: dateSelected,
+        types: ['body']
       });
       setTitle('Body');
       setMessage(`Sleep from date ${dateSelected} uploaded`);

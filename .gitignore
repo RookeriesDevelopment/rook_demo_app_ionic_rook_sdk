@@ -19,6 +19,7 @@
 .env.production.local
 /.vscode/*
 !/.vscode/extensions.json
+rook_demo_ionic_app/src/Config/credentials.ts
 .idea
 
 npm-debug.log*

@@ -44,9 +44,9 @@ const BackGround: React.FC = () => {
         setMessage(`background enable ${result.result}`);
       }
       if (isPlatform('android')) {
-        const result = await RookHealthConnect.scheduleHealthConnectBackGround();
+        const resultHC = await RookHealthConnect.enableHealthConnectBackGround();
         setTitle('Background');
-        setMessage(`background enable ${result.result}`);
+        setMessage(`background enable ${resultHC.result}`);
       } 
     } catch (error) {
       setTitle('Background');
@@ -64,27 +64,13 @@ const BackGround: React.FC = () => {
         setMessage(`background disable ${result.result}`);
       }
       if (isPlatform('android')) {
-        const result = await RookHealthConnect.cancelHealthConnectBackGround();
+        const result = await RookHealthConnect.disableHealthConnectBackGround();
         setTitle('Background');
         setMessage(`background enable ${result.result}`);
       } 
     } catch (error) {
       setTitle('Background');
       setMessage(`error while disable background ${error}`);
-    }
-    setIsOpen(true);
-  };
-
-  const handleScheduleYesterdaySync = async (): Promise<void> => {
-    try {
-      const result = await RookHealthConnect.scheduleYesterdaySync({
-        doOnEnd: 'latest',
-      });
-      setTitle('Background');
-      setMessage(`scheduleYesterdaySync enable ${result.result}`);
-    } catch (error) {
-      setTitle('Background');
-      setMessage(`error while enable scheduleYesterdaySync ${error}`);
     }
     setIsOpen(true);
   };
@@ -121,30 +107,6 @@ const BackGround: React.FC = () => {
     } catch (error) {
       setTitle('Background');
       setMessage(`error while fetching steps status ${error}`);
-    }
-    setIsOpen(true);
-  };
-
-  const handleEnableAppleHealthSync = async (): Promise<void> => {
-    try {
-      const result = await RookConfig.enableAppleHealthSync();
-      setTitle('Background');
-      setMessage(`AppleHealthSync enable ${result}`);
-    } catch (error) {
-      setTitle('Background');
-      setMessage(`error while enable AppleHealthSync ${error}`);
-    }
-    setIsOpen(true);
-  };
-
-  const handleDisableAppleHealthSync = async (): Promise<void> => {
-    try {
-      const result = await RookConfig.disableAppleHealthSync();
-      setTitle('Background');
-      setMessage(`AppleHealthSync disable ${result}`);
-    } catch (error) {
-      setTitle('Background');
-      setMessage(`error while disable AppleHealthSync ${error}`);
     }
     setIsOpen(true);
   };
@@ -186,27 +148,7 @@ const BackGround: React.FC = () => {
             </IonButton>
           </IonItem>
 
-          { isIOS && (
-          <IonItem>
-            <IonButton onClick={handleEnableAppleHealthSync}>
-              Enable sync apple
-            </IonButton>
-          </IonItem> )}
-
-          { isIOS && (
-          <IonItem>
-            <IonButton onClick={handleDisableAppleHealthSync}>
-              Disable sync apple
-            </IonButton>
-          </IonItem> )}
         </IonList> 
-
-        { isAndroid && (
-        <IonItem>
-            <IonButton onClick={handleScheduleYesterdaySync}>
-              Start ScheduleYesterdaySync android
-            </IonButton>
-          </IonItem> )}
 
           { isAndroid && (
           <IonItem>

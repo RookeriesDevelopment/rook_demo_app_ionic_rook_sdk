@@ -11,9 +11,11 @@ import {
   IonInput,
   AlertButton,
 } from '@ionic/react';
-import { RookConfig } from 'capacitor-rook-sdk';
+import { BoolResult, RookConfig } from 'capacitor-rook-sdk';
 import { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import './User.css';
+import { credentials } from '../Config/credentials';
 
 const User: React.FC = () => {
 
@@ -23,48 +25,47 @@ const User: React.FC = () => {
   const [title, setTitle] = useState(String);
   const [message, setMessage] = useState(String);
   const [userIdToUpdate, setuserIdToUpdate] = useState(String);
-
-  const history = useHistory();
+  const [bundleId, setBundleId] = useState(String);
+  const [packageName, setPackageName] = useState(String);
+  const navigate = useHistory();
 
   useEffect(() => {
     setIsLoading(true);
-    RookConfig.initRook({
-      environment: 'sandbox',
-      clientUUID: 'YOUR-CLIENT-UUID',
-      password: 'YOUR-PASSWORD',
-      enableBackgroundSync: false,
-      enableEventsBackgroundSync: false
-    })
-      .then(() => {
-        console.log('Initialized')
-        RookConfig.getUserId().then ((userResult) => {
-        if (userResult.userId.length > 0) {
-          history.push('/home');
-        }
-        setIsLoading(false);
-        })
-        .catch((e: any) => {
-          setIsLoading(false);
-          console.log('error get user id', e);
-        });
-      })
-      .catch((e: any) => {
-        setIsLoading(false);
-        console.log('error init rook sdk', e)
+    RookConfig.getUserId().then ((userResult) => {
+      if (userResult.userId.length > 0) {
+        navigate.push('/home');
       }
-    );
+      setIsLoading(false);
+    })
+    .catch((e: any) => {
+      setIsLoading(false);
+      console.log('error get user id', e);
+    });
   }, []);
 
-  const handleUpdateUserId = async (): Promise<void> => {
+  const handleStart = async (): Promise<void> => {
     try {
+      setIsLoading(true);
+      console.log('config', ` bundle id ${bundleId} package name ${packageName}`);
+      const initResult: BoolResult = await RookConfig.initRook({
+        environment: 'sandbox',
+        clientUUID: credentials.uuid,
+        secret: credentials.secret,
+        bundleId: bundleId,
+        packageName: packageName,
+        enableBackgroundSync: false,
+        enableEventsBackgroundSync: false
+      });
       console.log('updating . . .');
       const result = await RookConfig.updateUserId({ userId: userIdToUpdate });
       console.log('updated', result);
       setMessage('User id added');
       setIsUserAdded(true);
+      setIsLoading(false);
     } catch (error) {
       setMessage('User id error');
       console.log('error', error);
+      setIsLoading(false);
     }
     setTitle('User id updated');
     setIsOpen(true);
@@ -77,7 +78,7 @@ const User: React.FC = () => {
         role: 'confirm',
         handler: () => {
           setIsOpen(false);
-          history.push('/home');
+          navigate.push('/home');
         }
       }];
     } else {
@@ -97,37 +98,49 @@ const User: React.FC = () => {
     setuserIdToUpdate(value);
   };
 
+  const handleBundleIdUpdate = (ev: Event) => {
+    const value: string = (ev.target as HTMLInputElement).value;
+    setBundleId(value);
+  };
+
+  const handlePackageNameUpdate = (ev: Event) => {
+    const value: string = (ev.target as HTMLInputElement).value;
+    setPackageName(value);
+  };
+
   return (
   <IonPage>
-    <IonHeader>
-      <IonToolbar>
-        <IonTitle>User</IonTitle>
-      </IonToolbar>
-    </IonHeader>
 
-    <IonContent fullscreen>
-      <IonHeader collapse="condense">
-        <IonToolbar>
-          <IonTitle size="large">Blank</IonTitle>
-        </IonToolbar>
-      </IonHeader>
-      { !isLoading && (
-      <IonList>
-        <IonItem>
-          <IonInput
-          label="Enter user id"
-          labelPlacement="floating"
-          fill="solid"
-          placeholder="Enter text"
+    <IonContent fullscreen className="onboarding-container">
+       {/* Background hero section */}
+      <div className="hero-image" />
+
+      {/* Bottom overlay card */}
+      <div className="bottom-card">
+        <h2>Get Started</h2>
+
+        <IonInput
+          type="text"
+          placeholder="Enter your bundle Id (iOS)"
+          onIonInput={event => handleBundleIdUpdate(event)}
+        />
+
+        <IonInput
+          type="text"
+          placeholder="Enter your package name (android)"
+          onIonInput={event => handlePackageNameUpdate(event)}
+        />
+
+        <IonInput
+          type="text"
+          placeholder="Enter your user id"
           onIonInput={event => handleEvent(event)}
-          ></IonInput>
-        </IonItem>
-                  
-        <IonItem>
-          <IonButton onClick={handleUpdateUserId}>Add user id</IonButton>
-        </IonItem>
-      </IonList>
-      )}
+        />
+
+        <IonButton onClick={handleStart} disabled={isLoading} expand="block" className="next-button">
+          Next →
+        </IonButton>
+      </div>
       { isLoading && (
         <IonItem>
           <IonTitle>Loading ...</IonTitle>
