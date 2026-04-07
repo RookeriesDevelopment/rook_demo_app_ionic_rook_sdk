@@ -14,6 +14,7 @@ import {
 import { chevronForwardOutline, logOutOutline } from 'ionicons/icons';
 import './Settings.css';
 import { useHistory } from 'react-router-dom';
+import { RookConfig } from 'capacitor-rook-sdk';
 
 const Settings: React.FC = () => {
   const [presentAlert] = useIonAlert();
@@ -32,9 +33,13 @@ const Settings: React.FC = () => {
         {
           text: 'Log out',
           role: 'destructive',
-          handler: () => {
-            // TODO: call your auth sign-out flow here
-            // auth.signOut().then(() => history.replace('/login'));
+          handler: async () => {
+            try {
+              const resultLogout = await RookConfig.deleteUserFromRook();
+              if (resultLogout.result) {
+                navigate.replace('/user');
+              }
+            } catch (error) {}
             console.log('Logged out');
           },
         },

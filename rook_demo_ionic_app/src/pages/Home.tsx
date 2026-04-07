@@ -111,19 +111,6 @@ const Home: React.FC = () => {
     setIsOpen(true);
   };
 
-  const handleClearUserId = async (): Promise<void> => {
-    try {
-      const result = await RookConfig.clearUserId();
-      setMessage('user id deleted');
-      history.goBack();
-    } catch (error) {
-      setMessage('error');
-      console.log('error', error);
-    }
-    setTitle('User Id clear');
-    setIsOpen(true);
-  };
-
   return (
     <IonPage>
       <IonHeader>

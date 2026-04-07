@@ -11,10 +11,11 @@ import {
   IonInput,
   AlertButton,
 } from '@ionic/react';
-import { RookConfig } from 'capacitor-rook-sdk';
+import { BoolResult, RookConfig } from 'capacitor-rook-sdk';
 import { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import './User.css';
+import { credentials } from '../Config/credentials';
 
 const User: React.FC = () => {
 
@@ -24,47 +25,47 @@ const User: React.FC = () => {
   const [title, setTitle] = useState(String);
   const [message, setMessage] = useState(String);
   const [userIdToUpdate, setuserIdToUpdate] = useState(String);
+  const [bundleId, setBundleId] = useState(String);
+  const [packageName, setPackageName] = useState(String);
   const navigate = useHistory();
 
   useEffect(() => {
     setIsLoading(true);
-    RookConfig.initRook({
-      environment: 'sandbox',
-      clientUUID: '000000ca-e4fe-47af-8ff6-187bca92f3f9',
-      password: '0RJYdBVuwyhZG5bhw9MNDZhiye4CsPHa1ZXi',
-      enableBackgroundSync: false,
-      enableEventsBackgroundSync: false
-    })
-      .then(() => {
-        console.log('Initialized')
-        RookConfig.getUserId().then ((userResult) => {
-        if (userResult.userId.length > 0) {
-          navigate.push('/home');
-        }
-        setIsLoading(false);
-        })
-        .catch((e: any) => {
-          setIsLoading(false);
-          console.log('error get user id', e);
-        });
-      })
-      .catch((e: any) => {
-        setIsLoading(false);
-        console.log('error init rook sdk', e)
+    RookConfig.getUserId().then ((userResult) => {
+      if (userResult.userId.length > 0) {
+        navigate.push('/home');
       }
-    );
+      setIsLoading(false);
+    })
+    .catch((e: any) => {
+      setIsLoading(false);
+      console.log('error get user id', e);
+    });
   }, []);
 
-  const handleUpdateUserId = async (): Promise<void> => {
+  const handleStart = async (): Promise<void> => {
     try {
+      setIsLoading(true);
+      console.log('config', ` bundle id ${bundleId} package name ${packageName}`);
+      const initResult: BoolResult = await RookConfig.initRook({
+        environment: 'sandbox',
+        clientUUID: credentials.uuid,
+        secret: credentials.secret,
+        bundleId: bundleId,
+        packageName: packageName,
+        enableBackgroundSync: false,
+        enableEventsBackgroundSync: false
+      });
       console.log('updating . . .');
       const result = await RookConfig.updateUserId({ userId: userIdToUpdate });
       console.log('updated', result);
       setMessage('User id added');
       setIsUserAdded(true);
+      setIsLoading(false);
     } catch (error) {
       setMessage('User id error');
       console.log('error', error);
+      setIsLoading(false);
     }
     setTitle('User id updated');
     setIsOpen(true);
@@ -97,6 +98,16 @@ const User: React.FC = () => {
     setuserIdToUpdate(value);
   };
 
+  const handleBundleIdUpdate = (ev: Event) => {
+    const value: string = (ev.target as HTMLInputElement).value;
+    setBundleId(value);
+  };
+
+  const handlePackageNameUpdate = (ev: Event) => {
+    const value: string = (ev.target as HTMLInputElement).value;
+    setPackageName(value);
+  };
+
   return (
   <IonPage>
 
@@ -109,13 +120,24 @@ const User: React.FC = () => {
         <h2>Get Started</h2>
 
         <IonInput
-          type="tel"
-          placeholder="Enter your phone number"
-          className="phone-input"
+          type="text"
+          placeholder="Enter your bundle Id (iOS)"
+          onIonInput={event => handleBundleIdUpdate(event)}
+        />
+
+        <IonInput
+          type="text"
+          placeholder="Enter your package name (android)"
+          onIonInput={event => handlePackageNameUpdate(event)}
+        />
+
+        <IonInput
+          type="text"
+          placeholder="Enter your user id"
           onIonInput={event => handleEvent(event)}
         />
 
-        <IonButton onClick={handleUpdateUserId} disabled={isLoading} expand="block" className="next-button">
+        <IonButton onClick={handleStart} disabled={isLoading} expand="block" className="next-button">
           Next →
         </IonButton>
       </div>

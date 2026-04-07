@@ -21,18 +21,10 @@ const Permissions: React.FC = () => {
     history.goBack();
   };
 
-  const handleRequestAllPermissions = async (): Promise<void> => {
-    try {
-      const result = await RookPermissions.requestAllPermissions();
-      console.log('result', result);
-    } catch (error) {
-      console.log('error', error);
-    }
-  };
 
-  const handleRequestAllAppleHealthPermissions = async (): Promise<void> => {
+  const handleRequestAppleHealthPermissions = async (): Promise<void> => {
     try {
-      const result = await RookPermissions.requestAllAppleHealthPermissions();
+      const result = await RookPermissions.requestAppleHealthPermissions({});
       console.log('result', result);
     } catch (error) {
       console.log('error', error);
@@ -41,7 +33,7 @@ const Permissions: React.FC = () => {
 
   const handleRequestAllHealthConnectPermissions = async (): Promise<void> => {
     try {
-      const result = await RookPermissions.requestAllHealthConnectPermissions();
+      const result = await RookPermissions.requestHealthConnectPermissions();
       console.log('result', result);
     } catch (error) {
       console.log('error', error);
@@ -68,7 +60,7 @@ const Permissions: React.FC = () => {
 
   const handleRequestAndroidBackgroundPermissions = async (): Promise<void> => {
     try {
-      const result = await RookPermissions.requestAndroidBackgroundPermissions();
+      const result = await RookPermissions.requestAndroidPermissions();
       console.log('result', result);
     } catch (error) {
       console.log('error', error);
@@ -89,11 +81,7 @@ const Permissions: React.FC = () => {
         <IonList>
 
           <IonItem>
-            <IonButton onClick={handleRequestAllPermissions}>Request permissions</IonButton>
-          </IonItem>
-
-          <IonItem>
-            <IonButton onClick={handleRequestAllAppleHealthPermissions}>Request  apple health permissions iOS</IonButton>
+            <IonButton onClick={handleRequestAppleHealthPermissions}>Request  apple health permissions iOS</IonButton>
           </IonItem>
 
 
